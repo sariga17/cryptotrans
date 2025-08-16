@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoTrans</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    img {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #f7931a;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e67e22;
+    }
+    .hidden {
+      display: none;
+    }
+    .success {
+      color: green;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+    .tick {
+      font-size: 30px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.png" alt="Bitcoin Logo">
+    <h2>CryptoTrans</h2>
+    <p>Enter the amount (max 0.0097 BTC)</p>
+    <input type="number" id="amount" step="0.0001" placeholder="BTC amount">
+    <br>
+    <button onclick="sendCrypto()">Send Crypto</button>
+
+    <div id="confirmation" class="hidden success">
+      ✅ Transaction Successful!  
+    </div>
+  </div>
+
+  <script>
+    function sendCrypto() {
+      let amount = parseFloat(document.getElementById("amount").value);
+      if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount.");
+        return;
+      }
+      if (amount > 0.0097) {
+        alert("Transaction limit exceeded! Max allowed: 0.0097 BTC.");
+        return;
+      }
+
+      // Simulated confirmation
+      document.getElementById("confirmation").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
